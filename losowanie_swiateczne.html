@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Losowanie Świąteczne Kleczewskich</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+    font-family: Arial;
+    padding: 20px;
+    background: #f2f2f2 url('https://i.imgur.com/3aXQ2nC.png') repeat;
+}
+.container {
+    max-width: 520px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.2);
+}
+h1 {
+    text-align: center;
+    color: #b30000;
+    font-size: 28px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px #fff;
+}
+h2, h3 {
+    color: #b30000;
+}
+textarea, input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    font-size: 16px;
+    background: #b30000;
+    color: white;
+    border: none;
+    border-radius: 12px;
+}
+button:hover {
+    background: #800000;
+}
+.result {
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+    color:#006600;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🎄 LOSOWANIE ŚWIĄTECZNE KLECZEWSKICH 🎁</h1>
+
+<h3>1. Utwórz pulę</h3>
+<textarea id="options" placeholder="Wpisz opcje, każda w nowej linii"></textarea>
+<button onclick="generateCode()">Utwórz kod puli</button>
+<input id="poolCode" placeholder="Kod puli" readonly>
+
+<h3>2. Wczytaj pulę</h3>
+<input id="inputCode" placeholder="Wklej otrzymany kod">
+<button onclick="loadPool()">Wczytaj pulę</button>
+
+<h3>3. Losuj</h3>
+<button onclick="draw()">Losuj</button>
+<div id="result" class="result"></div>
+
+<script>
+let pool = [];
+
+function generateCode() {
+    const options = document.getElementById("options").value.trim().split("\n").filter(x=>x);
+    if (options.length === 0) { alert("Wpisz opcje!"); return; }
+    const code = btoa(JSON.stringify(options));
+    document.getElementById("poolCode").value = code;
+}
+
+function loadPool() {
+    const code = document.getElementById("inputCode").value.trim();
+    try {
+        pool = JSON.parse(atob(code));
+        alert("Pula wczytana!");
+    } catch {
+        alert("Błędny kod.");
+    }
+}
+
+function draw() {
+    if (pool.length === 0) {
+        document.getElementById("result").innerText = "Pula jest pusta.";
+        return;
+    }
+    const index = Math.floor(Math.random() * pool.length);
+    const picked = pool.splice(index, 1)[0];
+    document.getElementById("result").innerText = "Wylosowano: " + picked;
+}
+</script>
+
+</div>
+</body>
+</html>
